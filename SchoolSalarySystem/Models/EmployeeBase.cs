@@ -2,10 +2,8 @@
 {
     public abstract class EmployeeBase
     {
-
         public string Name { get; private set; }
-
-        protected int BaseSalary { get; private set; }
+        protected double BaseSalary { get; private set; }
         public int YearsWorked { get; set; }
         public bool IsSenior()
         {
@@ -14,30 +12,34 @@
 
         public abstract string Role { get; }
 
-        public EmployeeBase(string name, int salary, int years)
+        public EmployeeBase(string name, double salary, int years)
         {
             Name = name;
             SetBaseSalary(salary);
             YearsWorked = years;
         }
 
-        public abstract int CalculateSalary();
-        public void SetBaseSalary(int newSalary)
+        public double GetSalary()
+        {
+            return BaseSalary;
+        }
+
+        public abstract double CalculateSalary();
+        public double SetBaseSalary(double newSalary)
         {
             if (newSalary < 0)
             {
                 Console.WriteLine("Invalid salary. Setting salary to 0.");
-                BaseSalary = 0;
+                newSalary = 0;
             }
-            else
-            {
-                BaseSalary = newSalary;
-            }
+
+            BaseSalary = newSalary;
+            return BaseSalary;
         }
 
         public override string ToString()
         {
-            return $"Name: {Name}, Salary: {BaseSalary}, Yers workt: {YearsWorked} Role: {Role} ";
+            return $"Name: {Name}, Salary: {BaseSalary}, Yers workt: {YearsWorked}";
         }
 
 

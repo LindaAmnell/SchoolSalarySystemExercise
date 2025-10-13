@@ -18,7 +18,9 @@ namespace SchoolSalarySystem.UI
                 Console.WriteLine("[3] Pay salary");
                 Console.WriteLine("[4] Search employee");
                 Console.WriteLine("[5] Delete employee");
-                Console.WriteLine("[6] Quit ");
+                Console.WriteLine("[6] Change Salary ");
+                Console.WriteLine("[7] Sort ");
+                Console.WriteLine("[8] Quit ");
 
                 Console.Write("What do you whant to do: ");
                 string choice = Console.ReadLine();
@@ -30,7 +32,6 @@ namespace SchoolSalarySystem.UI
                         if (newEmployee != null)
                         {
                             EmployeeService.AddEmployees(newEmployee);
-
                         }
                         Console.WriteLine("Press any key to return..");
                         Console.ReadKey();
@@ -57,17 +58,23 @@ namespace SchoolSalarySystem.UI
                         Console.ReadKey();
                         break;
                     case "6":
+                        Helper.ChangeSalary(EmployeeService.employeesList);
+                        Console.ReadKey();
+                        break;
+                    case "7":
+                        Helper.SortEmployees(EmployeeService.employeesList);
+                        Console.WriteLine("Press any key to return..");
+                        Console.ReadKey();
+                        break;
+                    case "8":
                         isRunning = false;
                         Console.WriteLine("Leaving...");
                         break;
                     default:
                         Console.WriteLine("Invalid choice");
                         break;
-
                 }
-
             }
-
         }
 
         public static EmployeeBase ChooseRole(string name, int salary, int years)
@@ -94,22 +101,18 @@ namespace SchoolSalarySystem.UI
                         string subject = Console.ReadLine();
                         Console.Write("How many classes do ypu hav in a week? ");
                         int classes = int.Parse(Console.ReadLine());
-
                         employee = new Teacher(name, salary, years, subject, classes);
                         isRunning = false;
-
                         break;
                     case "2":
                         Console.Write("How many courses do you have:  ");
                         int activeCourses = int.Parse(Console.ReadLine());
-
                         employee = new CourseAdministrator(name, salary, years, activeCourses);
                         isRunning = false;
                         break;
                     case "3":
                         Console.Write("What department do you work in? ");
                         string department = Console.ReadLine();
-
                         employee = new Administrator(name, salary, years, department);
                         isRunning = false;
                         break;
@@ -120,14 +123,8 @@ namespace SchoolSalarySystem.UI
                         Console.WriteLine("Invalid choice, try again.");
                         break;
                 }
-
             }
-
             return employee;
-
         }
-
-
-
     }
 }

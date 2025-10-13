@@ -1,23 +1,30 @@
-﻿namespace SchoolSalarySystem.Models
+﻿using SchoolSalarySystem.Services;
+
+namespace SchoolSalarySystem.Models
 {
     public class Administrator : EmployeeBase
     {
         public string Department { get; set; }
 
-        public Administrator(string name, int salary, int years, string department) : base(name, salary, years)
+        public Administrator(string name, double salary, int years, string department) : base(name, salary, years)
         {
             Department = department;
         }
         public override string Role => "Administrator";
-        public override int CalculateSalary()
+        public override double CalculateSalary()
         {
-            int salary = BaseSalary;
 
             if (IsSenior())
             {
-                salary += 700;
+                double newSalary = SalaryCalculator.AddingBonuses(BaseSalary, 3000);
+                return SetBaseSalary(newSalary);
             }
-            return salary;
+            return BaseSalary;
+        }
+
+        public override string ToString()
+        {
+            return base.ToString() + $" Role: {Role}, Department: {Department} ";
         }
     }
 }

@@ -7,8 +7,8 @@ namespace SchoolSalarySystem.Services
         public static List<EmployeeBase> employeesList = new List<EmployeeBase>()
             {
                 new Teacher("Linda", 18000, 3, "No", 3),
-                new Administrator("Sebastan", 19000, 5, "Hr"),
-                new CourseAdministrator("Emma", 18000, 3, 4 )
+                new Administrator("Sebastian", 19000, 5, "Hr"),
+                new CourseAdministrator("Emma", 18000, 6, 4 )
 
             };
 
